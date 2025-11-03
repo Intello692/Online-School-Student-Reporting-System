@@ -1,0 +1,120 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StudentIncidentReport.MainPage"
+             Title="Student Incident Report" >
+
+    <Grid>
+        <!-- Background Image -->
+        <Image Source="C:\Users\BLACK\Desktop\StudentIncidentApp\StudentIncidentReport\Resources\Images\school_logo.png"
+               Aspect="AspectFit"
+               Opacity="0.3"
+               VerticalOptions="Center"
+               HorizontalOptions="Center"/>
+
+        <ScrollView>
+            <Frame BackgroundColor="#9CABE9" Opacity="0.9" Padding="20" CornerRadius="10" HasShadow="True" Margin="20">
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="Incident Report" FontSize="24" FontAttributes="Bold" TextColor="Black"/>
+
+                    <!-- STUDENT INFO -->
+                    <Label Text="STUDENT INFO" FontSize="18" FontAttributes="Bold" TextColor="Black"/>
+                    <Entry x:Name="entryReportedBy" Placeholder="Reported By" BackgroundColor="White" TextColor="Black" FontAttributes="Bold" />
+                    <Picker x:Name="pickerGradeLevel" Title="Select Grade Level" SelectedIndexChanged="OnGradeLevelChanged">
+                        <Picker.Items>
+                            <x:String>Grade 7</x:String>
+                            <x:String>Grade 8</x:String>
+                            <x:String>Grade 9</x:String>
+                            <x:String>Grade 10</x:String>
+                            <x:String>Grade 11</x:String>
+                            <x:String>Grade 12</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <!-- Section (For Grade 10 & Below) -->
+                    <Entry x:Name="entrySection" Placeholder="Enter Section" IsVisible="False" BackgroundColor="DimGrey" TextColor="Black"/>
+
+                    <!-- Strand (For Grade 11 & 12) -->
+                    <Picker x:Name="pickerStrand" Title="Select Strand" IsVisible="False" BackgroundColor="White">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>STEM</x:String>
+                                <x:String>ABM</x:String>
+                                <x:String>HUMSS</x:String>
+                                <x:String>GAS</x:String>
+                                <x:String>ICT</x:String>
+                                <x:String>Home Economics</x:String>
+                                <x:String>Industrial Arts</x:String>
+                                <x:String>Agri-Fishery</x:String>
+                                <x:String>Sports</x:String>
+                                <x:String>Arts and Design</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+
+                    <Entry x:Name="entryEmail" Placeholder="Email" Keyboard="Email" BackgroundColor="White" TextColor="Black" FontAttributes="Bold"/>
+
+                    <!-- INVOLVED PERSONS -->
+                    <Label Text="Involved Persons" FontSize="18" FontAttributes="Bold" TextColor="Black"/>
+                    <Entry x:Name="entryInvolvedPerson" Placeholder="Enter Name" BackgroundColor="White" TextColor="Black" FontAttributes="Bold"/>
+                    <Button Text="Add Person" Clicked="OnAddPersonClicked" BackgroundColor="Purple" TextColor="White"/>
+                    <ListView x:Name="listViewInvolvedPersons">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <ViewCell>
+                                    <StackLayout Orientation="Horizontal">
+                                        <Label Text="{Binding}" VerticalOptions="Center" TextColor="Black"/>
+                                        <Button Text="Remove" Clicked="OnRemovePersonClicked" CommandParameter="{Binding}" BackgroundColor="Red" TextColor="White"/>
+                                    </StackLayout>
+                                </ViewCell>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+
+                    <!-- REPORT -->
+                    <Label Text="REPORT" FontSize="18" FontAttributes="Bold" TextColor="Black"/>
+                    <DatePicker x:Name="dateIncident" BackgroundColor="White"/>
+                    <TimePicker x:Name="timeIncident" BackgroundColor="White"/>
+
+                    <Label Text="Place of Incident:" TextColor="Black"/>
+                    <Picker x:Name="pickerPlace" BackgroundColor="White">
+                        <Picker.ItemsSource >
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Canteen</x:String>
+                                <x:String>Main Gate</x:String>
+                                <x:String>Sub Gate</x:String>
+                                <x:String>Classroom</x:String>
+                                <x:String>Faculty Room</x:String>
+                                <x:String>Library</x:String>
+                                <x:String>Court</x:String>
+                                <x:String>Computer Lab</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+
+                    <Label Text="Incident Type:" TextColor="Black"/>
+                    <Picker x:Name="pickerIncidentType" BackgroundColor="White">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Bullying</x:String>
+                                <x:String>Vandalism</x:String>
+                                <x:String>Theft</x:String>
+                                <x:String>Physical Altercation</x:String>
+                                <x:String>Physical </x:String>
+                                <x:String>Verbal Argument</x:String>
+                                <x:String>Property Damage</x:String>
+                                <x:String>Accident/Injury</x:String>
+                                <x:String>Possession of Drugs/Alcohol</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+
+                    <Editor x:Name="editorDescription" Placeholder="Describe the incident..." HeightRequest="100" BackgroundColor="White" TextColor="Black" FontAttributes="Bold"/>
+
+                    <Button Text="Submit Report" Clicked="OnSubmitClicked" BackgroundColor="DarkRed" TextColor="White"/>
+                </VerticalStackLayout>
+            </Frame>
+        </ScrollView>
+    </Grid>
+</ContentPage>
